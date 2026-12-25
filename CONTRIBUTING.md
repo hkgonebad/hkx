@@ -4,6 +4,8 @@ Follow the [local setup](README.md#run-locally). Keep all data synthetic. Use a 
 
 ## Sending improvements
 
+Before pushing, check your commit email with `git config user.email`. To keep it private, copy your [GitHub no-reply address](https://github.com/settings/emails) and set it in this checkout with `git config --local user.email "YOUR_NOREPLY_ADDRESS"`.
+
 Open a short branch from `main`. Keep one fix per pull request and use the example profile. Include a regression test when you fix a bug. Mention database changes and include before and after images for UI changes. Keep personal customisations separate so other portfolios can reuse the fix.
 
 Maintainers review the diff, run both CI jobs and squash each accepted pull request into one commit. Never ask a contributor to share production access or personal data.

@@ -2,6 +2,8 @@
 
 A Next.js portfolio with a project gallery, blog, résumé, admin dashboard and optional AI chat. It uses TypeScript, Tailwind CSS and PostgreSQL with pgvector. The example profile and artwork are placeholders.
 
+[View the live demo](https://harikrishnanair.com/) · My portfolio uses a custom portrait, pet and content. The starter includes an example profile and a robot.
+
 Choose **Use this template** to create a portfolio with its own history and visibility. Keep personal settings and content private. To improve HKX itself, fork the project and [send a pull request](CONTRIBUTING.md#sending-improvements). You can also [bring selected fixes into an existing site](CONTRIBUTING.md#bringing-a-fix-into-a-customised-portfolio).
 
 ## Run locally
