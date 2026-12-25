@@ -6,8 +6,10 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Post } from "@/types/blog";
 import RevealOnScroll from "@/components/animations/RevealOnScroll";
+import Skeleton from "@/components/ui/skeleton";
+import { PAGE_SIZE } from "@/lib/pagination";
 import { SITE_CONFIG } from "@/lib/constants";
-import { formatBlogDate, animatedUnderline } from "@/lib/utils";
+import { cn, formatBlogDate, animatedUnderline } from "@/lib/utils";
 
 function BlogImage({ src, alt, eager }: { src: string; alt: string; eager: boolean }) {
   const [error, setError] = useState(false);
@@ -26,14 +28,27 @@ function BlogImage({ src, alt, eager }: { src: string; alt: string; eager: boole
   );
 }
 
+function BlogSkeletons() {
+  return Array.from({ length: PAGE_SIZE }, (_, index) => (
+    <div key={index} aria-hidden="true">
+      <Skeleton className="mb-4 h-30 rounded-lg" />
+      <Skeleton className="mb-2 h-6 w-5/6" />
+      <Skeleton className="mb-2 h-4 w-3/5" />
+      <Skeleton className="h-4 w-1/3" />
+    </div>
+  ));
+}
+
 const BlogList = ({
   posts,
   page,
   title = true,
+  loading = false,
 }: {
   posts: Post[];
   page?: number;
   title?: boolean;
+  loading?: boolean;
 }) => {
   const Heading = page ? "h1" : "h2";
   const PostHeading = page ? "h2" : "h3";
@@ -58,8 +73,15 @@ const BlogList = ({
           </Heading>
         )}
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {displayedPosts.map((post, index) => {
+        <div
+          key={loading ? "loading" : page}
+          aria-busy={loading || undefined}
+          className={cn(
+            "grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3",
+            page && "motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
+          )}
+        >
+          {loading ? <BlogSkeletons /> : displayedPosts.map((post, index) => {
             const card = (
               <article key={post.slug} className="relative flex h-full flex-col">
                 {post.featuredImage && (

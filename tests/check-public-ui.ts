@@ -315,7 +315,14 @@ try {
     await act(() => { root.render(element); });
     await act(async () => { await settle(); });
   };
-  await showBlogPage(); assert.equal(container.querySelectorAll("article").length, 6);
+  const { default: BlogList } = await import("../components/BlogList");
+  const { PAGE_SIZE } = await import("../lib/pagination");
+  await act(() => { root.render(createElement(BlogList, { posts: [], page: 2, loading: true })); });
+  assert.equal(container.querySelectorAll('[aria-busy="true"] > [aria-hidden="true"]').length, PAGE_SIZE);
+  assert.equal(container.querySelectorAll("article").length, 0);
+  await showBlogPage();
+  assert.equal(container.querySelector('[aria-busy="true"]'), null);
+  assert.equal(container.querySelectorAll("article").length, 6);
   assert.ok(container.querySelector("h1") && container.querySelector("article h2"));
   assert.equal(container.querySelector('[aria-label="Blog pages"]'), null);
   blogCount = 25; await showBlogPage("2");

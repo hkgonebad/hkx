@@ -1,8 +1,7 @@
 // app/blogs/page.tsx
 import PageVisit from "@/components/easter-eggs/Visit";
 import PageTransition from "@/components/animations/PageTransition";
-import BlogList from "@/components/BlogList";
-import BlogPagination from "@/components/BlogList/BlogPagination";
+import BlogPage from "@/components/BlogList/BlogPage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublishedPostsPage } from "@/lib/content-service";
@@ -31,8 +30,7 @@ const Blogs = async ({ searchParams }: { searchParams: Promise<{ page?: string |
   return (
     <PageTransition>
       <PageVisit section="/blogs" />
-      <BlogList posts={page.posts} page={pageNumber} />
-      <BlogPagination page={pageNumber} totalPages={Math.ceil(page.totalCount / PAGE_SIZE)} />
+      <BlogPage posts={page.posts} page={pageNumber} totalPages={Math.ceil(page.totalCount / PAGE_SIZE)} />
     </PageTransition>
   );
 };

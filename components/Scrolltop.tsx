@@ -3,6 +3,15 @@
 import { useEffect, useState } from "react";
 import { ChevronUp } from "lucide-react";
 
+export function scrollToTop() {
+  // Chromium stops scrolling when the focused arrow becomes disabled.
+  document.getElementById("main-content")?.focus({ preventScroll: true });
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+  });
+}
+
 const Scrolltop = () => {
   const [showGoToTop, setShowGoToTop] = useState(false);
 
@@ -16,15 +25,6 @@ const Scrolltop = () => {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const scrollToTop = () => {
-    // Chromium stops scrolling when the focused arrow becomes disabled.
-    document.getElementById("main-content")?.focus({ preventScroll: true });
-    window.scrollTo({
-      top: 0,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-    });
-  };
 
   return (
     <div
