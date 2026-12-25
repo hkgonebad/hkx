@@ -11,7 +11,7 @@ const { JSDOM } = require("jsdom") as { JSDOM: new (html: string, options: { url
 const dom = new JSDOM('<div id="root"></div>', { url: "http://localhost/" });
 const view = dom.window;
 Object.assign(globalThis, { window: view, document: view.document, HTMLElement: view.HTMLElement,
-  Element: view.Element, Node: view.Node, NodeFilter: view.NodeFilter, MutationObserver: view.MutationObserver,
+  Element: view.Element, Node: view.Node, EventTarget: view.EventTarget, Event: view.Event, NodeFilter: view.NodeFilter, MutationObserver: view.MutationObserver,
   CustomEvent: view.CustomEvent, HTMLInputElement: view.HTMLInputElement,
   getComputedStyle: view.getComputedStyle.bind(view), IS_REACT_ACT_ENVIRONMENT: true });
 Object.defineProperty(globalThis, "navigator", { configurable: true, value: view.navigator });

@@ -10,7 +10,7 @@ const dom = new JSDOM('<div id="root"></div>', { url: "http://localhost" });
 const view = dom.window;
 Object.assign(globalThis, {
   window: view, document: view.document, HTMLElement: view.HTMLElement,
-  Node: view.Node, Event: view.Event, IS_REACT_ACT_ENVIRONMENT: true,
+  Node: view.Node, EventTarget: view.EventTarget, Event: view.Event, IS_REACT_ACT_ENVIRONMENT: true,
   localStorage: view.localStorage, sessionStorage: view.sessionStorage, Element: view.Element,
   NodeFilter: view.NodeFilter, MutationObserver: view.MutationObserver, CustomEvent: view.CustomEvent,
   DocumentFragment: view.DocumentFragment, getComputedStyle: view.getComputedStyle.bind(view),

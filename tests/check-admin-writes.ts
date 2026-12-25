@@ -7,7 +7,7 @@ const { JSDOM } = require("jsdom") as { JSDOM: new (html: string, options: { url
 const dom = new JSDOM('<div id="root"></div>', { url: "http://localhost/" });
 const view = dom.window;
 Object.assign(globalThis, { window: view, document: view.document, localStorage: view.localStorage,
-  HTMLElement: view.HTMLElement, Element: view.Element, Node: view.Node, NodeFilter: view.NodeFilter,
+  HTMLElement: view.HTMLElement, Element: view.Element, Node: view.Node, EventTarget: view.EventTarget, Event: view.Event, NodeFilter: view.NodeFilter,
   MutationObserver: view.MutationObserver, CustomEvent: view.CustomEvent, HTMLInputElement: view.HTMLInputElement,
   HTMLFormElement: view.HTMLFormElement, HTMLSelectElement: view.HTMLSelectElement,
   HTMLTextAreaElement: view.HTMLTextAreaElement, HTMLButtonElement: view.HTMLButtonElement,

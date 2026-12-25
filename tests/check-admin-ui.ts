@@ -7,7 +7,8 @@ import { useChatAdmin } from "../hooks/useChatAdmin";
 
 const { JSDOM } = require("jsdom") as { JSDOM: new (html: string, options: { url: string }) => { window: Window & typeof globalThis } };
 const dom = new JSDOM('<div id="root"></div>', { url: "http://localhost:3000/" });
-Object.assign(globalThis, { window: dom.window, document: dom.window.document, HTMLElement: dom.window.HTMLElement });
+Object.assign(globalThis, { window: dom.window, document: dom.window.document, HTMLElement: dom.window.HTMLElement,
+  EventTarget: dom.window.EventTarget, Event: dom.window.Event });
 Object.assign(globalThis, { Element: dom.window.Element, Node: dom.window.Node, NodeFilter: dom.window.NodeFilter,
   MutationObserver: dom.window.MutationObserver, CustomEvent: dom.window.CustomEvent,
   HTMLInputElement: dom.window.HTMLInputElement, getComputedStyle: dom.window.getComputedStyle.bind(dom.window) });
