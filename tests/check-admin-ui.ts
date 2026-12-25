@@ -35,6 +35,23 @@ let passed = 0;
 async function check(name: string, run: () => Promise<void>) { await run(); passed++; console.log("PASS", name); }
 
 try {
+  await check("The calendar focuses the selected day and supports keyboard selection", async () => {
+    const { Calendar } = await import("../components/ui/calendar");
+    const selected = new Date(2026, 0, 14);
+    let picked: Date | undefined;
+    await act(() => {
+      root.render(createElement(Calendar, {
+        mode: "single", autoFocus: true, defaultMonth: selected, selected,
+        onSelect: (day: Date | undefined) => { picked = day; },
+      }));
+    });
+    const focused = () => dom.window.document.activeElement;
+    assert.equal(focused()?.textContent, "14");
+    await act(() => { focused()?.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); });
+    assert.equal(focused()?.textContent, "15");
+    await act(() => { (focused() as HTMLButtonElement).click(); });
+    assert.equal(picked?.getTime(), new Date(2026, 0, 15).getTime());
+  });
   await act(() => { root.render(createElement(StrictMode, null, createElement(ApiProbe))); });
   await check("Overlapping admin requests keep loading until both finish", async () => {
     let first: ApiCall | undefined;

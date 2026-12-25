@@ -151,7 +151,7 @@ export default function AdminAnalyticsPage() {
                 mode="single"
                 selected={dateRange.from}
                 onSelect={(date) => setDateRange({ ...dateRange, from: date })}
-                initialFocus
+                autoFocus
               />
             </PopoverContent>
           </Popover>
@@ -171,7 +171,7 @@ export default function AdminAnalyticsPage() {
                 mode="single"
                 selected={dateRange.to}
                 onSelect={(date) => setDateRange({ ...dateRange, to: date })}
-                initialFocus
+                autoFocus
               />
             </PopoverContent>
           </Popover>
