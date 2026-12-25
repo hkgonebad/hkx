@@ -1,0 +1,30 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.6-pg17-bookworm
+    ports:
+      - "127.0.0.1:15438:5432"
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdev}
+      POSTGRES_DB: portfolio
+    volumes:
+      - portfolio-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "portfolio", "-d", "portfolio"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  media:
+    profiles: ["media"]
+    image: chrislusf/seaweedfs:4.47
+    command: mini -dir=/data -bucket=portfolio -master.telemetry=false -admin.ui=false -volume.max=2
+    ports:
+      - "127.0.0.1:18333:8333"
+    environment:
+      AWS_ACCESS_KEY_ID: ${LOCAL_MEDIA_USER:-}
+      AWS_SECRET_ACCESS_KEY: ${LOCAL_MEDIA_PASSWORD:-}
+    volumes:
+      - portfolio-media:/data
+volumes:
+  portfolio-data:
+  portfolio-media:

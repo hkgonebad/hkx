@@ -1,0 +1,674 @@
+{
+  "version": 1,
+  "id": "robot-starter",
+  "name": "Robot",
+  "width": 200,
+  "height": 260,
+  "credit": {
+    "author": "@hkgonebad/pet",
+    "license": "Pet rig and motion package credit: @hkgonebad/pet.",
+    "source": "Starter placeholder robot artwork."
+  },
+  "bones": [
+    {
+      "id": "body",
+      "parent": null,
+      "x": 25,
+      "y": 71,
+      "min": -18,
+      "max": 18,
+      "travel": 20
+    },
+    {
+      "id": "head",
+      "parent": "body",
+      "x": 44,
+      "y": 61,
+      "min": -14,
+      "max": 14,
+      "travel": 4
+    },
+    {
+      "id": "head-shell",
+      "parent": "head",
+      "x": -22,
+      "y": -61,
+      "min": 0,
+      "max": 0,
+      "travel": 0
+    },
+    {
+      "id": "eyes",
+      "parent": "head",
+      "x": 0,
+      "y": 0,
+      "min": 0,
+      "max": 0,
+      "travel": 0
+    },
+    {
+      "id": "body-step",
+      "parent": "body",
+      "x": 113,
+      "y": 78,
+      "min": -24,
+      "max": 24,
+      "travel": 7
+    },
+    {
+      "id": "body-shell",
+      "parent": "body-step",
+      "x": 0,
+      "y": -42,
+      "min": 0,
+      "max": 0,
+      "travel": 0
+    }
+  ],
+  "parts": [
+    {
+      "id": "robot-head",
+      "bone": "head-shell",
+      "shape": "path",
+      "attrs": {
+        "d": "M0 14Q0 2 12 2T24 14V78Q24 90 12 90T0 78ZM32 14Q32 2 44 2T56 14V78Q56 90 44 90T32 78ZM64 41Q64 34 71 34H147Q154 34 154 41T147 48H71Q64 48 64 41ZM64 88Q64 80 72 80H146Q154 80 154 88T146 96H72Q64 96 64 88Z",
+        "fill": "#a9c9d0"
+      }
+    },
+    {
+      "id": "left-eye",
+      "bone": "eyes",
+      "shape": "ellipse",
+      "attrs": {
+        "cx": -18,
+        "cy": -6,
+        "rx": 4,
+        "ry": 6,
+        "fill": "#253448",
+        "opacity": 1
+      }
+    },
+    {
+      "id": "right-eye",
+      "bone": "eyes",
+      "shape": "ellipse",
+      "attrs": {
+        "cx": 18,
+        "cy": -6,
+        "rx": 4,
+        "ry": 6,
+        "fill": "#253448",
+        "opacity": 1
+      }
+    },
+    {
+      "id": "robot-body",
+      "bone": "body-shell",
+      "shape": "path",
+      "attrs": {
+        "d": "M0 10Q0 0 12 0T24 10V26Q24 36 12 36T0 26ZM32 10Q32 0 41 0T50 10V28Q50 38 41 38T32 28Z",
+        "fill": "#6f8997"
+      }
+    }
+  ],
+  "actions": {
+    "idle": {
+      "duration": 4200,
+      "repeat": true,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "body": {
+                "y": -3
+              },
+              "head": {
+                "rotate": 1.5
+              },
+              "body-step": {
+                "rotate": 2
+              }
+            },
+            "parts": {}
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "walk": {
+      "duration": 1000,
+      "repeat": false,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "body": {
+                "x": 5,
+                "y": -5
+              },
+              "head": {
+                "rotate": -3
+              },
+              "body-step": {
+                "rotate": -14,
+                "y": -3
+              }
+            },
+            "parts": {}
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "wave": {
+      "duration": 1400,
+      "repeat": false,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "body-step": {
+                "rotate": -20
+              },
+              "head": {
+                "rotate": -4
+              }
+            },
+            "parts": {}
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "happy": {
+      "duration": 1100,
+      "repeat": false,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "body": {
+                "y": -13
+              },
+              "body-step": {
+                "rotate": 12
+              },
+              "head": {
+                "rotate": -5
+              }
+            },
+            "parts": {}
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "dance": {
+      "duration": 1700,
+      "repeat": false,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "body": {
+                "rotate": 6
+              },
+              "body-step": {
+                "rotate": -12
+              },
+              "head": {
+                "rotate": -8
+              }
+            },
+            "parts": {}
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "shy": {
+      "duration": 2200,
+      "repeat": false,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "head": {
+                "rotate": 8
+              },
+              "body-step": {
+                "rotate": 6
+              }
+            },
+            "parts": {
+              "left-eye": {
+                "ry": 0.7
+              },
+              "right-eye": {
+                "ry": 0.7
+              }
+            }
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "look": {
+      "duration": 1800,
+      "repeat": false,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "head": {
+                "rotate": -6
+              }
+            },
+            "parts": {}
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "rest": {
+      "duration": 5500,
+      "repeat": true,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "body": {
+                "y": 4
+              }
+            },
+            "parts": {
+              "left-eye": {
+                "ry": 0.7
+              },
+              "right-eye": {
+                "ry": 0.7
+              }
+            }
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "thinking": {
+      "duration": 3000,
+      "repeat": true,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "head": {
+                "rotate": -6
+              }
+            },
+            "parts": {}
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "talking": {
+      "duration": 1200,
+      "repeat": true,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {
+              "head": {
+                "rotate": 3
+              },
+              "body-step": {
+                "rotate": -3
+              }
+            },
+            "parts": {}
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    },
+    "fold-logo": {
+      "duration": 1800,
+      "repeat": false,
+      "frames": [
+        {
+          "at": 0,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        },
+        {
+          "at": 0.5,
+          "pose": {
+            "bones": {},
+            "parts": {
+              "left-eye": {
+                "opacity": 0
+              },
+              "right-eye": {
+                "opacity": 0
+              }
+            }
+          }
+        },
+        {
+          "at": 1,
+          "pose": {
+            "bones": {},
+            "parts": {}
+          }
+        }
+      ]
+    }
+  },
+  "expressions": {
+    "neutral": {
+      "bones": {},
+      "parts": {}
+    },
+    "blink": {
+      "bones": {},
+      "parts": {
+        "left-eye": {
+          "ry": 0.7
+        },
+        "right-eye": {
+          "ry": 0.7
+        }
+      }
+    },
+    "wink": {
+      "bones": {},
+      "parts": {
+        "right-eye": {
+          "ry": 0.7
+        }
+      }
+    },
+    "curious": {
+      "bones": {},
+      "parts": {
+        "left-eye": {
+          "ry": 6
+        },
+        "right-eye": {
+          "ry": 6
+        }
+      }
+    },
+    "angry": {
+      "bones": {},
+      "parts": {
+        "left-eye": {
+          "ry": 2
+        },
+        "right-eye": {
+          "ry": 2
+        }
+      }
+    },
+    "sleepy": {
+      "bones": {},
+      "parts": {
+        "left-eye": {
+          "ry": 0.7
+        },
+        "right-eye": {
+          "ry": 0.7
+        }
+      }
+    },
+    "logo": {
+      "bones": {},
+      "parts": {
+        "left-eye": {
+          "opacity": 0
+        },
+        "right-eye": {
+          "opacity": 0
+        }
+      }
+    }
+  },
+  "outfits": {
+    "original": {
+      "bones": {},
+      "parts": {
+        "robot-head": {
+          "fill": "#f5f4ef"
+        },
+        "robot-body": {
+          "fill": "#ff4c60"
+        }
+      }
+    },
+    "paper": {
+      "bones": {},
+      "parts": {
+        "robot-head": {
+          "fill": "#222222"
+        },
+        "left-eye": {
+          "fill": "#f5f4ef"
+        },
+        "right-eye": {
+          "fill": "#f5f4ef"
+        }
+      }
+    }
+  },
+  "nature": {
+    "mood": "curious",
+    "traits": "A curious robot that watches, moves and plays.",
+    "signature": "walk",
+    "source": "Starter placeholder robot artwork and motion."
+  },
+  "behavior": {
+    "idleMood": "curious",
+    "idleAction": "look",
+    "idleAfterMs": 14000,
+    "hover": {
+      "head": "look",
+      "feet": "walk",
+      "body": "happy"
+    },
+    "events": {
+      "world.throw": "shy",
+      "world.land": "happy"
+    },
+    "actions": {
+      "idle": {
+        "mood": "curious",
+        "durationMs": 4200
+      },
+      "walk": {
+        "mood": "curious",
+        "durationMs": 1000
+      },
+      "wave": {
+        "mood": "curious",
+        "durationMs": 1400
+      },
+      "happy": {
+        "mood": "curious",
+        "durationMs": 1100
+      },
+      "dance": {
+        "mood": "curious",
+        "durationMs": 1700
+      },
+      "shy": {
+        "mood": "curious",
+        "durationMs": 2200
+      },
+      "look": {
+        "mood": "curious",
+        "durationMs": 1800
+      },
+      "rest": {
+        "mood": "curious",
+        "durationMs": 5500
+      },
+      "thinking": {
+        "mood": "curious",
+        "durationMs": 3000
+      },
+      "talking": {
+        "mood": "curious",
+        "durationMs": 1200
+      },
+      "fold-logo": {
+        "mood": "curious",
+        "durationMs": 1800
+      }
+    }
+  },
+  "world": {
+    "bounce": 0.4
+  }
+}

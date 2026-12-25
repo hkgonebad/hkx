@@ -1,0 +1,595 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@source "../node_modules/streamdown/dist/*.js";
+
+@plugin "@tailwindcss/typography";
+
+/*
+  Brand Color: #fd4d5f
+*/
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 0.75rem;
+  }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  .framer-motion-transform {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+    will-change: transform, opacity;
+  }
+
+  /* Improved focus styles for better accessibility */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--brand-focus);
+    outline-offset: 2px;
+  }
+}
+
+.chat-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+
+:root {
+  --brand: #fd4d5f;
+  --brand-action: #fd4d5f;
+  --brand-text: #fd4d5f;
+  --brand-focus: var(--color-red-500);
+  --brand-hover: #e43d4f;
+  --brand-tint: color-mix(in srgb, var(--brand) 10%, transparent);
+  --surface-sidebar: var(--color-gray-50);
+  --surface-project: var(--color-gray-200);
+  --surface-input: var(--color-gray-100);
+  --section-title: var(--color-red-800);
+  --skill-tooltip: var(--color-stone-950);
+  --skill-size: 30px;
+  --theme-size: 24px;
+  --header-height: 65px;
+  --command-font-size: 11px;
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+  --radius: 0.625rem;
+  --scrollbar-size: 10px;
+  --scrollbar-inset: 3px;
+  --scrollbar-inset-hover: 2px;
+  --scrollbar-thumb: var(--color-stone-500);
+  --scrollbar-thumb-hover: var(--muted-foreground);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+/* Base styles for all mono‑text elements */
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  border-radius: 4px;
+  padding: 2px 4px;
+  white-space: pre-wrap; /* allow wrapping in long inline snippets */
+}
+
+.bio em {
+  @apply font-medium not-italic text-red-700 dark:text-red-400;
+}
+
+.bio code {
+  @apply inline-block max-w-full rounded bg-muted px-1 text-left leading-snug text-foreground;
+  overflow-wrap: anywhere;
+}
+
+.bio code span {
+  @apply text-violet-800 dark:text-violet-300;
+}
+
+.bio code b {
+  @apply font-medium text-sky-800 dark:text-sky-300;
+}
+
+.bio code i {
+  @apply not-italic text-emerald-800 dark:text-emerald-300;
+}
+
+.bio kbd {
+  @apply rounded border border-border bg-muted px-1.5 text-foreground shadow-xs;
+}
+
+.bio-link,
+.bio-link code {
+  @apply underline decoration-current/50 underline-offset-4 hover:decoration-current;
+}
+
+/* Block‑level code */
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  border-radius: 4px;
+  padding: 1rem; /* more padding for blocks */
+  margin: 1.5rem 0; /* space out from other content */
+  overflow-x: auto; /* horizontal scroll on overflow */
+  white-space: pre; /* preserve formatting */
+  line-height: 1.5;
+}
+
+[data-streamdown="table"] {
+  overflow-wrap: normal;
+}
+
+/* Streamdown already supplies the panel spacing and scrollbar. */
+[data-streamdown="code-block-body"] pre,
+[data-streamdown="code-block-body"] code {
+  margin: 0;
+  padding: 0;
+  color: var(--foreground);
+  font-size: var(--text-xs);
+  white-space: pre;
+  overflow: visible;
+}
+
+@media (forced-colors: none) {
+  /* Standard scrollbar properties override the custom thumb in Chromium. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+
+  ::-webkit-scrollbar-thumb {
+    border: var(--scrollbar-inset) solid transparent;
+    border-radius: 999px;
+    background: var(--scrollbar-thumb) padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: var(--scrollbar-inset-hover);
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  /* The compact project tags use drag, touch and arrow keys. */
+  .scrollbar-hide { scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Subtle page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 300ms,
+    transform 300ms;
+}
+
+.page-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-exit-active {
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 300ms,
+    transform 300ms;
+}
+
+.article-content {
+  font-size: 1rem;
+}
+
+.article-content p {
+  font-weight: 400;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.article-content b,
+.article-content strong {
+  font-weight: 600;
+}
+
+.article-content a {
+  color: var(--color-red-600);
+  text-decoration: underline;
+}
+
+.dark .article-content a {
+  color: var(--color-red-500);
+}
+
+.article-content h1 {
+  font-size: 2.5rem;
+}
+
+.article-content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-red-500);
+}
+
+.article-content h3 {
+  font-size: 1.5rem;
+  color: var(--color-yellow-500);
+  font-weight: 600;
+}
+
+.article-content h4 {
+  font-size: 1.25rem;
+  color: var(--color-red-300);
+  font-weight: 500;
+}
+
+.article-content h5 {
+  font-size: 1.1rem;
+}
+
+.article-content h6 {
+  font-size: 1rem;
+}
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: Override inline motion when reduced motion is requested. */
+    scroll-behavior: auto !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Override inline motion when reduced motion is requested. */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Override inline motion when reduced motion is requested. */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Override inline motion when reduced motion is requested. */
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.site-logo {
+  position: relative;
+  display: inline-flex;
+  aspect-ratio: 150 / 122;
+  flex: none;
+  vertical-align: middle;
+  isolation: isolate;
+}
+
+.site-logo__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.site-logo__color {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: url("/img/logo.svg");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 100% 100%;
+  -webkit-mask-image: url("/img/logo.svg");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: 100% 100%;
+}
+
+.site-logo__color {
+  opacity: 0;
+  background: linear-gradient(120deg, var(--brand-action), var(--brand));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-logo__color {
+    transition: opacity 180ms ease-out;
+  }
+
+  a:is(:hover, :focus-visible, :active) .site-logo--animated .site-logo__color {
+    opacity: 0.32;
+  }
+
+}
+
+.article-content ul,
+.article-content ol,
+.exp-content ul,
+.exp-content ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+  list-style: disc;
+}
+
+.article-content li,
+.exp-content li {
+  margin-bottom: 0.5rem;
+}
+
+.article-content figure {
+  margin: 1.5rem 0;
+}
+
+@keyframes wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Ensure the origin is set so the hand rotates naturally */
+.wave {
+  transform-origin: 70% 70%;
+}
+
+.wave:hover {
+  animation: wave 1.5s infinite;
+}
+
+@property --progress {
+  syntax: "<number>"; /* type */
+  inherits: false;
+  initial-value: 0;
+}
+
+.profileLoader {
+  background: conic-gradient(
+    from 0deg,
+    #f59e0b calc(var(--progress) * 1%),
+    transparent 0%
+  );
+  transition: --progress 0.3s;
+}
+
+.profilePic:hover .profileLoader:not(.profileRoll) {
+  transition-duration: 2s;
+}
+
+.profileLoader.profileRoll {
+  background: conic-gradient(
+    from 0deg,
+    #ef4444 calc(var(--progress) * 1%),
+    transparent 0%
+  );
+}
+
+.profileLoader::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--color-gray-700);
+  border-radius: 50%;
+}
+
+/*
+  ---break---
+*/
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-action: var(--brand-action);
+  --color-brand-text: var(--brand-text);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-tint: var(--brand-tint);
+  --color-sidebar-surface: var(--surface-sidebar);
+  --color-project-surface: var(--surface-project);
+  --color-input-surface: var(--surface-input);
+  --color-section-title: var(--section-title);
+  --color-skill-tooltip: var(--skill-tooltip);
+  --spacing-skill: var(--skill-size);
+  --spacing-theme: var(--theme-size);
+  --spacing-header: var(--header-height);
+  --text-command: var(--command-font-size);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  ---break---
+*/
+
+.dark {
+  --surface-sidebar: var(--color-stone-950);
+  --surface-project: var(--color-stone-950);
+  --surface-input: var(--color-stone-950);
+  --section-title: var(--color-yellow-500);
+  --skill-tooltip: var(--color-red-800);
+  --background: oklch(0.18 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/*
+  ---break---
+*/
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

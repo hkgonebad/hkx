@@ -1,0 +1,35 @@
+# One-time setup: creates the release labels in this repository.
+# Run manually from Actions → "Setup Labels" → "Run workflow".
+# Safe to re-run: existing labels are skipped (--force updates color/description).
+
+name: Setup Labels
+
+on:
+  workflow_dispatch:
+
+jobs:
+  labels:
+    name: Create release labels
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # required to manage labels
+    steps:
+      - name: Create release labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          create_label() {
+            local name="$1" color="$2" desc="$3"
+            gh label create "$name" \
+              --color "$color" \
+              --description "$desc" \
+              --repo "$REPO" \
+              --force  # updates if already exists
+          }
+
+          create_label "release: major" "b60205" "Breaking change — bumps major version (x.0.0)"
+          create_label "release: minor" "0e8a16" "New feature — bumps minor version (0.x.0)"
+          create_label "release: patch" "0075ca" "Bug fix / small improvement — bumps patch version (0.0.x)"
+
+          echo "✅ Labels created. Apply one to a PR before merging to trigger a release."

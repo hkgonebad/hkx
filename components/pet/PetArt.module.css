@@ -1,0 +1,103 @@
+.art,
+.mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.performance {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.performer {
+  position: absolute;
+  inset: 0;
+  transform: translateX(11%);
+  transform-origin: 50% 100%;
+  animation: tux-bow var(--trick-time) ease-in-out both;
+}
+
+.juggled {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46%;
+  height: 46%;
+  animation: juggle-side var(--trick-time) ease-in-out both;
+}
+
+@keyframes tux-bow {
+  72% {
+    transform: translateX(11%);
+  }
+  86% {
+    transform: translateX(11%) rotate(6deg);
+  }
+}
+
+@keyframes juggle-side {
+  0%,
+  100% {
+    transform: translate(36%, 42%) scale(0.42) rotate(12deg);
+  }
+  18% {
+    transform: translate(13%, -6%) scale(0.73) rotate(-10deg);
+  }
+  34%,
+  66% {
+    transform: translate(0, 0);
+  }
+  83% {
+    transform: translate(10%, 9%) scale(0.82) rotate(15deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .performer,
+  .juggled {
+    animation: none;
+  }
+}
+
+.art {
+  color: var(--foreground);
+  filter: drop-shadow(0 1px 1px var(--background));
+}
+
+.mark [data-bone="eyes"] {
+  translate: 30px -30px;
+}
+
+.juggled [data-bone="eyes"] {
+  display: none;
+}
+
+.mark ellipse {
+  transform-origin: center;
+  transform-box: fill-box;
+  fill: var(--pupil);
+  stroke: #fff;
+  stroke-width: 1.6px;
+}
+
+.mark [data-zone]:hover > g > use {
+  filter: brightness(1.25);
+}
+
+.art[data-jumping] {
+  pointer-events: none;
+}
+
+.art[data-mood="throw"] {
+  animation: toss 500ms ease-in both;
+}
+
+@keyframes toss {
+  to {
+    transform: translateY(-60px) rotate(265deg) scale(0.1);
+    opacity: 0;
+  }
+}

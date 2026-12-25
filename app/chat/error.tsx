@@ -1,0 +1,40 @@
+"use client";
+
+import { useEffect } from "react";
+import Link from "next/link";
+
+export default function ChatError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    console.error("Chat error:", error);
+  }, [error]);
+
+  return (
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
+      <h2 className="text-2xl font-semibold">Chat unavailable</h2>
+      <p className="max-w-md text-sm text-gray-500 dark:text-gray-400">
+        The chat assistant encountered an error. This is usually temporary.
+      </p>
+      <div className="flex gap-3">
+        <button
+          type="button"
+          onClick={reset}
+          className="min-h-11 rounded-md bg-brand-action px-4 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+        >
+          Try again
+        </button>
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center rounded-md border border-gray-300 px-4 text-sm font-medium transition-colors hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
+        >
+          Go home
+        </Link>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,39 @@
+.tux {
+  display: block;
+  /* The 768 × 512 sheet has four 192 × 256 robot frames per row. */
+  width: 75%;
+  height: 100%;
+  margin-inline: auto;
+  background-image: url("/img/profile/tux.webp");
+  background-repeat: no-repeat;
+  background-size: 400% 200%;
+  filter: drop-shadow(0 0 1px #ffffff70);
+  transform-origin: 50% 92%;
+}
+
+.walking {
+  animation: walk-step 0.42s steps(1, end) infinite;
+}
+
+.still {
+  animation-play-state: paused;
+}
+
+@keyframes walk-step {
+  0%,
+  49% {
+    background-position: 66.6667% 100%;
+    transform: translateX(-1px);
+  }
+  50%,
+  99% {
+    background-position: 100% 100%;
+    transform: translateX(1px) scaleX(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tux {
+    animation: none;
+  }
+}

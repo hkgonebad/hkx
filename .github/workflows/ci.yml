@@ -1,0 +1,181 @@
+# CI — runs on every PR and push to main/development
+# No secrets required: fork PRs and contributors can run this safely.
+# The build has an explicit no-database mode for content reads.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main, development]
+  push:
+    branches: [main, development]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Lint, Type Check, Offline Checks & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Node HTML sanitizer runtime checks
+        run: node tests/check-html-runtime.cjs
+
+      - name: Package security advisories
+        run: |
+          bun audit
+          bun audit --prod
+
+      - name: Public repository files
+        run: bun run tests/check-public-files.ts
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Lint dependency compatibility
+        run: bun run tests/check-lint-deps.ts
+
+      - name: YAML and typography dependency compatibility
+        run: bun run tests/check-deps.ts
+
+      - name: Type check
+        run: bun run --bun tsc --noEmit
+
+      - name: Type check scripts
+        run: bun run --bun tsc --project scripts/tsconfig.json
+
+      - name: Offline OpenRouter checks
+        run: bun run check:ai
+
+      - name: Offline security checks
+        run: bun run check:audit
+
+      - name: Offline admin UI checks
+        run: bun run check:admin-ui
+
+      - name: Offline analytics UI checks
+        run: bun run tests/check-analytics-ui.ts
+
+      - name: Offline admin order checks
+        run: bun run check:admin-order
+
+      - name: Offline admin write checks
+        run: bun run check:admin-writes
+
+      - name: Offline chat UI checks
+        run: bun run check:chat-ui
+
+      - name: Offline public UI checks
+        run: bun run check:public-ui
+
+      - name: Logo motion checks
+        run: bun run check:logo
+
+      - name: Offline reward UI checks
+        run: bun run check:reward-ui
+
+      - name: Offline autosave checks
+        run: bun run check:autosave
+
+      - name: Offline video checks
+        run: bun run check:video
+
+      - name: Offline model harness check
+        run: bun run check:model-harness
+
+      - name: Offline release recovery checks
+        run: bun run tests/check-release.ts
+
+      # Build without secrets — content reads use explicit build fallbacks
+      # when DATABASE_URL is missing. API routes (LLM, R2) are runtime-only.
+      - name: Build
+        env:
+          NEXT_BUILD_NO_DATABASE: "true"
+        run: bun run build
+
+  database-checks:
+    name: Database Checks
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.6-pg17-bookworm
+        env:
+          POSTGRES_DB: portfolio_audit
+          POSTGRES_PASSWORD: fixturepassword
+        ports:
+          - 127.0.0.1:15439:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d portfolio_audit"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://postgres:fixturepassword@127.0.0.1:15439/portfolio_audit
+      DATABASE_READ_ONLY: "false"
+      CHAT_HASH_SECRET: offline-check-secret-with-at-least-32-bytes
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Prepare database checks
+        run: bun --no-env-file run scripts/migrate.ts --database-url="$DATABASE_URL"
+
+      - name: Migration checks
+        run: bun run tests/check-migrations.ts
+
+      - name: Admin password changes
+        run: bun --no-env-file run tests/check-admin-password.ts
+
+      - name: Encrypted backup and isolated restore
+        run: bun --no-env-file run tests/check-backup.ts
+
+      - name: Chat recovery checks
+        run: bun run tests/check-chat-recovery.ts
+
+      - name: Data checks
+        run: bun run tests/check-data.ts
+
+      - name: Analytics data checks
+        run: bun run tests/check-analytics-data.ts
+
+      - name: PostgreSQL TLS start check
+        run: |
+          docker pull pgvector/pgvector:0.8.6-pg17-bookworm
+          bun run tests/check-postgres-tls.ts
+
+      - name: Project order checks
+        run: bun run tests/check-project-order.ts
+
+      - name: Data profile checks
+        run: bun run tests/profile-data.ts
+
+      - name: RAG profile checks
+        run: bun run tests/profile-rag.ts

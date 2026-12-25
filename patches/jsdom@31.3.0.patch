@@ -1,0 +1,34 @@
+diff --git a/lib/api.js b/lib/api.js
+--- a/lib/api.js
++++ b/lib/api.js
+@@ -9,7 +9,7 @@
+ const { legacyHookDecode } = require("@exodus/bytes/encoding.js");
+ const { URL } = require("whatwg-url");
+ const { MIMEType } = require("whatwg-mimetype");
+-const { getGlobalDispatcher, interceptors: undiciInterceptors } = require("undici");
++const { getGlobalDispatcher, interceptors: undiciInterceptors } = require("undici/index.js");
+ const webidl2js = require("./generated/idl/webidl2js-api.js");
+ const VirtualConsole = require("./jsdom/virtual-console.js");
+ const { createWindow } = require("./jsdom/browser/Window.js");
+diff --git a/lib/jsdom/browser/resources/jsdom-dispatcher.js b/lib/jsdom/browser/resources/jsdom-dispatcher.js
+--- a/lib/jsdom/browser/resources/jsdom-dispatcher.js
++++ b/lib/jsdom/browser/resources/jsdom-dispatcher.js
+@@ -4,7 +4,7 @@
+ const { fileURLToPath } = require("node:url");
+ const { parseURL, serializeURL, serializeURLOrigin, serializePath } = require("whatwg-url");
+ const dataURLFromRecord = require("data-urls").fromURLRecord;
+-const { Dispatcher } = require("undici");
++const { Dispatcher } = require("undici/index.js");
+ const { toBase64 } = require("@exodus/bytes/base64.js");
+ const { wrapperForImpl } = require("../../../generated/idl/webidl2js-api.js");
+ const { utf8Encode } = require("../../living/helpers/encoding");
+diff --git a/lib/jsdom/living/websockets/WebSocket-impl.js b/lib/jsdom/living/websockets/WebSocket-impl.js
+--- a/lib/jsdom/living/websockets/WebSocket-impl.js
++++ b/lib/jsdom/living/websockets/WebSocket-impl.js
+@@ -1,5 +1,5 @@
+ "use strict";
+-const { WebSocket } = require("undici");
++const { WebSocket } = require("undici/index.js");
+ const { parseURL, serializeURL, serializeURLOrigin } = require("whatwg-url");
+ const { setupForSimpleEventAccessors } = require("../helpers/create-event-accessor");
+ const { fireAnEvent } = require("../helpers/events");

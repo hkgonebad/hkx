@@ -1,0 +1,160 @@
+name: Release
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump type
+        required: true
+        type: choice
+        options: [patch, minor, major]
+
+concurrency:
+  group: portfolio-release
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  release:
+    name: Version and release
+    runs-on: ubuntu-latest
+    if: >-
+      github.repository == vars.RELEASE_REPOSITORY &&
+      ((github.event_name == 'pull_request' && github.event.pull_request.merged == true) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.2
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Determine version bump
+        id: bump
+        env:
+          PR_LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+          MANUAL_BUMP: ${{ inputs.bump }}
+        run: |
+          if [[ "$MANUAL_BUMP" =~ ^(patch|minor|major)$ ]]; then
+            echo "type=$MANUAL_BUMP" >> "$GITHUB_OUTPUT"
+          elif echo "$PR_LABELS" | grep -Fq '"release: major"'; then
+            echo "type=major" >> "$GITHUB_OUTPUT"
+          elif echo "$PR_LABELS" | grep -Fq '"release: minor"'; then
+            echo "type=minor" >> "$GITHUB_OUTPUT"
+          elif echo "$PR_LABELS" | grep -Fq '"release: patch"'; then
+            echo "type=patch" >> "$GITHUB_OUTPUT"
+          else
+            echo "type=none" >> "$GITHUB_OUTPUT"
+            echo "No release label found; skipping."
+          fi
+
+      - name: Bump version and create release
+        if: steps.bump.outputs.type != 'none'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUMP_TYPE: ${{ steps.bump.outputs.type }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          REPOSITORY: ${{ github.repository }}
+          RELEASE_REPOSITORY: ${{ vars.RELEASE_REPOSITORY }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          [[ -n "$RELEASE_REPOSITORY" && "$REPOSITORY" == "$RELEASE_REPOSITORY" ]]
+          [[ "$BUMP_TYPE" =~ ^(patch|minor|major)$ ]]
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
+            RELEASE_EVENT="pr-$PR_NUMBER"
+          elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+            RELEASE_EVENT="run-$RUN_ID"
+          else
+            echo "Unsupported release event." >&2
+            exit 1
+          fi
+          git fetch origin main --tags
+
+          mapfile -t EVENT_COMMITS < <(git log origin/main --format='%H' --grep="^Release-Event: $RELEASE_EVENT\$")
+          if (( ${#EVENT_COMMITS[@]} > 1 )); then
+            echo "More than one release commit has marker $RELEASE_EVENT." >&2
+            exit 1
+          elif (( ${#EVENT_COMMITS[@]} == 1 )); then
+            EVENT_COMMIT="${EVENT_COMMITS[0]}"
+            mapfile -t EVENT_TAGS < <(git tag --points-at "$EVENT_COMMIT" --list | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true)
+            if (( ${#EVENT_TAGS[@]} != 1 )); then
+              echo "Expected one semver tag for release event $RELEASE_EVENT." >&2
+              exit 1
+            fi
+            TAG="${EVENT_TAGS[0]}"
+            [[ "$(git rev-parse "$TAG^{commit}")" == "$EVENT_COMMIT" ]]
+          else
+            BASE_HEAD="$(git rev-parse origin/main)"
+            [[ "$(git rev-parse HEAD)" == "$BASE_HEAD" ]]
+            CURRENT="$(node -p "require('./package.json').version")"
+            [[ "$CURRENT" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT"
+            case "$BUMP_TYPE" in
+              major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+              minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+              patch) PATCH=$((PATCH + 1)) ;;
+            esac
+            NEW_VERSION="$MAJOR.$MINOR.$PATCH"
+            TAG="v$NEW_VERSION"
+            if git show-ref --verify --quiet "refs/tags/$TAG"; then
+              echo "Release tag already exists: $TAG" >&2
+              exit 1
+            fi
+            NEW_VERSION="$NEW_VERSION" node -e 'const fs=require("node:fs");const p=JSON.parse(fs.readFileSync("package.json","utf8"));p.version=process.env.NEW_VERSION;fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
+            git add package.json
+            git commit -m "chore: bump version to $NEW_VERSION [skip ci]" -m "Release-Event: $RELEASE_EVENT"
+            git tag -a "$TAG" -m "Release $TAG ($BUMP_TYPE)"
+            git fetch origin main --tags
+            [[ "$(git rev-parse origin/main)" == "$BASE_HEAD" ]]
+            git push --atomic origin "HEAD:refs/heads/main" "refs/tags/$TAG"
+          fi
+
+          TITLE="${PR_TITLE:-Manual release}"
+          if RELEASE_NAME="$(gh release view "$TAG" --repo "$REPOSITORY" --json tagName --jq '.tagName' 2>&1)"; then
+            [[ "$RELEASE_NAME" == "$TAG" ]]
+            echo "Verified release $TAG."
+            exit 0
+          fi
+
+          RELEASE_STATUS="$(curl --silent --show-error --connect-timeout 10 --max-time 30 --output /dev/null --write-out '%{http_code}' \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$REPOSITORY/releases/tags/$TAG")"
+          if [[ "$RELEASE_STATUS" != "404" ]]; then
+            echo "Could not verify release $TAG (GitHub API returned HTTP $RELEASE_STATUS)." >&2
+            exit 1
+          fi
+
+          if gh release create "$TAG" --repo "$REPOSITORY" --title "$TAG — $TITLE" --generate-notes; then
+            RELEASE_NAME="$(gh release view "$TAG" --repo "$REPOSITORY" --json tagName --jq '.tagName')"
+            [[ "$RELEASE_NAME" == "$TAG" ]]
+            echo "Created and verified release $TAG."
+          elif RELEASE_NAME="$(gh release view "$TAG" --repo "$REPOSITORY" --json tagName --jq '.tagName' 2>&1)" && [[ "$RELEASE_NAME" == "$TAG" ]]; then
+            echo "Verified release $TAG after create returned an error."
+          else
+            echo "Release create failed and release $TAG could not be verified." >&2
+            exit 1
+          fi

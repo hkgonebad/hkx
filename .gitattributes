@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+*.ico binary
+migrations/*.sql text eol=lf
+*.patch whitespace=-blank-at-eol

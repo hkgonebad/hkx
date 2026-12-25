@@ -1,0 +1,36 @@
+.sprite {
+  width: 180px;
+  height: 180px;
+  background-image: url("/img/profile/turns.webp");
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+}
+.sprite[data-pose="up"] {
+  background-position: 50% 0%;
+}
+.sprite[data-pose="upright"] {
+  background-position: 100% 0%;
+}
+.sprite[data-pose="right"] {
+  background-position: 100% 50%;
+}
+.sprite[data-pose="downright"] {
+  background-position: 100% 100%;
+}
+.sprite[data-pose="down"] {
+  background-position: 50% 100%;
+}
+.sprite[data-pose="downleft"] {
+  background-position: 0% 100%;
+}
+.sprite[data-pose="left"] {
+  background-position: 0% 50%;
+}
+.sprite[data-pose="upleft"] {
+  background-position: 0% 0%;
+}
+
+[aria-pressed="true"] > .sprite {
+  background-position: 50% 50%;
+}
