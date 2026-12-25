@@ -29,7 +29,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useAdminApi } from "@/hooks/useAdminApi";
 import { EASTER_EGG_CONFIG } from "@/lib/constants";
-import { Egg, Trophy, Users, Clock, Gift, Eye, Save } from "lucide-react";
+import { Egg, Users, Clock, Eye, Save } from "lucide-react";
+import { Trophy, Gift } from "@/components/ui/icons";
 
 // ─── Types ─────────────────────────────────────────────
 

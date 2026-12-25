@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/select";
 import DeleteDialog from "@/components/admin/DeleteDialog";
 import { adminFetch as apiFetch } from "@/hooks/useAdminApi";
-import { Plus, Pencil, Trash2, Check, X, Zap, RefreshCw } from "lucide-react";
+import { Plus, Pencil, Trash2, Check, X, RefreshCw } from "lucide-react";
+import { Zap } from "@/components/ui/icons";
 
 interface Skill {
   id: string;

@@ -40,7 +40,8 @@ import {
   Line,
   Legend,
 } from "recharts";
-import { CalendarIcon, Download, RefreshCw } from "lucide-react";
+import { Download, RefreshCw } from "lucide-react";
+import { CalendarIcon } from "@/components/ui/icons";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 

@@ -24,7 +24,8 @@ import {
   SiWordpress,
 } from "react-icons/si";
 import { Fragment } from "react";
-import { Bot, CircleHelp } from "lucide-react";
+import { Bot } from "lucide-react";
+import { CircleHelp } from "@/components/ui/icons";
 import { BiLogoAws } from "react-icons/bi";
 import { VscAzureDevops } from "react-icons/vsc";
 import RevealOnScroll from "@/components/animations/RevealOnScroll";

@@ -7,7 +7,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import Image from "next/image";
-import { Briefcase, MapPin, Calendar } from "lucide-react";
+import { Briefcase, MapPin } from "lucide-react";
+import { Calendar } from "@/components/ui/icons";
 import ReactMarkdown from "react-markdown";
 import parse from "html-react-parser";
 import type { Experience } from "@/types/experience";

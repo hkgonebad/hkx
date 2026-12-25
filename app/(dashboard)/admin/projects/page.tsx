@@ -6,14 +6,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import AdminListPage from "@/components/admin/AdminListPage";
 import {
-  FolderKanban,
-  Star,
   GripVertical,
   ArrowUpDown,
   List,
   Save,
   Loader2,
 } from "lucide-react";
+import { FolderKanban, Star } from "@/components/ui/icons";
 import { useAdminApi } from "@/hooks/useAdminApi";
 import {
   DndContext,

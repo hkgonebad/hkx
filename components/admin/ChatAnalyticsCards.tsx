@@ -5,12 +5,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
-  Zap,
   Clock,
   MessageCircle,
   ShieldAlert,
   Activity,
 } from "lucide-react";
+import { Zap } from "@/components/ui/icons";
 import type { ChatAnalytics } from "@/hooks/useChatAdmin";
 
 interface ChatAnalyticsCardsProps {

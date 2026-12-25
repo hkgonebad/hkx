@@ -8,7 +8,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon } from "@/components/ui/icons";
 import { format, parseISO } from "date-fns";
 import { cn } from "@/lib/utils";
 

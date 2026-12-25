@@ -6,14 +6,13 @@ import {
   Compass,
   Glasses,
   MessageCircle,
-  Music2,
   Rabbit,
-  Send,
   Terminal,
   WandSparkles,
   Wind,
   type LucideIcon,
 } from "lucide-react";
+import { Music2, Send } from "@/components/ui/icons";
 import { useEasterEggs } from "@/contexts/EasterEggContext";
 import { EASTER_EGG_CONFIG } from "@/lib/constants";
 import { EGG_IDS, type EggId } from "@/lib/easter-eggs";

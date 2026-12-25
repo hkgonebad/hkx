@@ -14,7 +14,8 @@ import {
 } from "@/lib/storage/conversation-storage";
 import type { ConversationSummary } from "@/types/conversation";
 import type { ExperienceSummary } from "@/types/experience";
-import { BookOpen, Briefcase, FileText, FolderKanban, MessageSquare, PanelLeft, PanelLeftClose, PlusCircle, Settings, User } from "lucide-react";
+import { Briefcase, FileText, MessageSquare, PanelLeft, PanelLeftClose, PlusCircle, Settings, User } from "lucide-react";
+import { BookOpen, FolderKanban } from "@/components/ui/icons";
 import Logo from "@/components/Logo";
 import SidebarButton from "./SidebarButton";
 import SidebarSection from "./SidebarSection";

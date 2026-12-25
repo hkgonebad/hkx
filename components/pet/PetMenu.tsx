@@ -6,18 +6,17 @@ import {
   ArrowLeft,
   ArrowLeftRight,
   ChevronRight,
-  Footprints,
   LetterText,
   MapPin,
   Pause,
   Play,
   RotateCcw,
   Settings,
-  Shirt,
   Sparkles,
   Trash2,
   type LucideIcon,
 } from "lucide-react";
+import { Footprints, Shirt } from "@/components/ui/icons";
 import { SidebarLabel } from "@/components/sidebar/SidebarButton";
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { gestures } from "./motion";

@@ -18,9 +18,9 @@ import {
   FileText,
   Loader2,
   ExternalLink,
-  Brain,
   RefreshCw,
 } from "lucide-react";
+import { Brain } from "@/components/ui/icons";
 
 interface ResumeInfo {
   hasResume: boolean;

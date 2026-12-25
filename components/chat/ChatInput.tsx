@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useLayoutEffect, type KeyboardEvent, type RefObject } from "react";
-import { Send, Square } from "lucide-react";
+import { Square } from "lucide-react";
+import { Send } from "@/components/ui/icons";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

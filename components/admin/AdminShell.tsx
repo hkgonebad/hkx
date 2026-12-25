@@ -24,11 +24,9 @@ import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
   FileText,
-  FolderKanban,
   Briefcase,
   BarChart3,
   ImageIcon,
-  Zap,
   ExternalLink,
   LogOut,
   PanelLeftClose,
@@ -40,6 +38,7 @@ import {
   ScrollText,
   KeyRound,
 } from "lucide-react";
+import { FolderKanban, Zap } from "@/components/ui/icons";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
