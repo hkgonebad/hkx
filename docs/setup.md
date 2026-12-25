@@ -40,4 +40,13 @@ Back up the database and uploaded objects together. The included media backup an
 
 ## GitHub
 
-CI uses test data. Release automation stays off until you set the repository variable `RELEASE_REPOSITORY` to your exact `owner/repository`. Review the [workflow](../.github/workflows/release.yml) and branch permissions before enabling it. A manual release on main updates the package version and creates a tag and GitHub release. Never put deployment credentials into fork workflows.
+CI uses an empty test database, a read-only token and pinned actions. It checks for secrets, tests the app and builds without production credentials. Keep GitHub Actions secrets and deployment keys out of this template. Use your own hosting project and private settings.
+
+### Accepting contributions
+
+1. Allow squash merges. Run CI on `main` once so GitHub knows the check names.
+2. In **Settings → Rules → Rulesets**, import the [main branch rules](../.github/rules/main.json) if your plan supports them. Verify that the rule is active. It requires a pull request, passing app and database checks on up-to-date code and resolved conversations. It blocks deletion and force pushes. The approval count starts at zero so a sole maintainer can merge their own tested changes. With a second maintainer, require one independent approval.
+3. Review contributions before running unfamiliar workflows. Keep write tokens and secrets away from fork builds. Review dependency updates and merge them individually when ready.
+4. When the repository is public, enable private vulnerability reporting, secret scanning and push protection. Confirm the private reporting link works before inviting contributors.
+
+For a release, update the package version in a pull request and tag the reviewed merge using GitHub Releases. The optional [release workflow](../.github/workflows/release.yml) writes directly to `main` and stays disabled unless you set `RELEASE_REPOSITORY`. Keep it disabled on protected branches.
