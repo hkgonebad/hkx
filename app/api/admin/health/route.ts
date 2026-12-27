@@ -135,7 +135,7 @@ export async function POST(request: Request) {
   const signal = AbortSignal.timeout(18_000);
   const [safety, chat, embedding] = await Promise.all([
     moderateContent("I enjoy building accessible websites and helping teams.", { signal }).then((result) => result.available && !result.flagged ? "healthy" as const : "unavailable" as const).catch(() => "unavailable" as const),
-    generateText({ model: getChatModel(), system: "This is a synthetic service check. Do not use outside information.", prompt: "Reply exactly: HEALTHY", maxOutputTokens: 8, maxRetries: 0, abortSignal: signal }).then((result) => result.text.trim() === "HEALTHY" ? "healthy" as const : "unavailable" as const).catch(() => "unavailable" as const),
+    generateText({ model: getChatModel(), instructions: "This is a synthetic service check. Do not use outside information.", prompt: "Reply exactly: HEALTHY", maxOutputTokens: 8, maxRetries: 0, abortSignal: signal }).then((result) => result.text.trim() === "HEALTHY" ? "healthy" as const : "unavailable" as const).catch(() => "unavailable" as const),
     createEmbedding("Synthetic health check text. No visitor or portfolio data.", { signal }).then((vector) => vector.length === 1536 ? "healthy" as const : "unavailable" as const).catch(() => "unavailable" as const),
   ]);
   const ok = safety === "healthy" && chat === "healthy" && embedding === "healthy";

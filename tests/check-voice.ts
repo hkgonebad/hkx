@@ -21,7 +21,7 @@ async function ask(name: string, question: string, clicks: number, check: (text:
   try {
     const result = streamText({
       model: getChatModel(),
-      system: buildSystemPrompt(source, null, null, null, false, null, clicks),
+      instructions: buildSystemPrompt(source, null, null, null, false, null, clicks),
       messages,
       maxRetries: 0,
       maxOutputTokens: 200,

@@ -30,7 +30,7 @@ export async function moderateContent(
     const result = await generateText({
       model: getModerationModel(),
       output: Output.object({ schema: moderationOutput }),
-      system: moderationRules,
+      instructions: moderationRules,
       prompt: text,
       maxRetries: 0,
       maxOutputTokens: 512,

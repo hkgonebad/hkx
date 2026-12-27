@@ -1,7 +1,6 @@
 import "server-only";
 
 import { createOpenAI } from "@ai-sdk/openai";
-import type { FetchFunction } from "@ai-sdk/provider-utils";
 import { AI_CONFIG } from "@/lib/constants";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -161,7 +160,7 @@ async function openRouterFetch(
 const openrouter = createOpenAI({
   baseURL: BASE_URL,
   apiKey: "openrouter-transport",
-  fetch: openRouterFetch as FetchFunction,
+  fetch: openRouterFetch as typeof fetch,
 });
 
 export function getChatModel() {

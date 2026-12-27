@@ -15,6 +15,7 @@ let invalidJsonOnce: string | undefined;
 let rateLimit: string | undefined;
 type MockRequestBody = {
   model: string;
+  messages?: { role: string; content: string }[];
   provider: Record<string, unknown>;
   reasoning?: Record<string, unknown>;
   dimensions?: unknown;
@@ -110,7 +111,7 @@ globalThis.fetch = (async (url: RequestInfo | URL, init: RequestInit = {}) => {
   });
 }) as typeof fetch;
 const { getChatModel, createEmbedding, createEmbeddings } = await import("../lib/ai-service");
-const { moderateContent } = await import("../lib/content-moderation");
+const { moderateContent, moderationRules } = await import("../lib/content-moderation");
 let passed = 0;
 async function check(name: string, fn: () => unknown | Promise<unknown>) {
   await fn();
@@ -197,6 +198,10 @@ await check("Safety checks use the selected safeguard model", async () => {
     "openai/gpt-oss-safeguard-20b"
   );
   assert.ok(calls.at(-1)?.body.response_format);
+  assert.deepEqual(calls.at(-1)?.body.messages, [
+    { role: "system", content: moderationRules },
+    { role: "user", content: "Test" },
+  ]);
   assert.equal(calls.at(-1)?.body.provider.sort, undefined);
   assert.deepEqual(calls.at(-1)?.body.provider.only, ["groq"]);
   assert.equal(calls.at(-1)?.body.reasoning?.effort, "low");

@@ -46,7 +46,7 @@ try {
   });
   assert.equal(commonJsResults[0].errorCount, 0, "CommonJS scripts must lint without a missing React plugin.");
   const moduleConfig = await eslint.calculateConfigForFile("eslint.config.mjs");
-  assert.ok(moduleConfig.rules["react-hooks/set-state-in-effect"], "React overrides must still apply to supported modules.");
+  assert.ok(moduleConfig?.rules?.["react-hooks/set-state-in-effect"], "React overrides must still apply to supported modules.");
   console.log("Lint compatibility passed: six Next root cases, React/Next diagnostics and CommonJS coverage.");
 } finally {
   assert.equal(dirname(resolve(folder)), resolve(tmpdir()));

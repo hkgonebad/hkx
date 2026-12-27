@@ -2,9 +2,10 @@ import { isDeepStrictEqual } from "node:util";
 import {
   createUIMessageStream,
   createUIMessageStreamResponse,
+  toUIMessageStream,
   streamText,
   tool,
-  stepCountIs,
+  isStepCount,
   type ModelMessage,
 } from "ai";
 import { NextResponse } from "next/server";
@@ -530,7 +531,7 @@ export async function POST(req: Request) {
     generationStart = elapsedMs();
     const result = streamText({
       model: selectedModel,
-      system: systemPrompt,
+      instructions: systemPrompt,
       messages: toModelMessages(history),
       maxOutputTokens: MAX_OUTPUT_TOKENS,
       abortSignal: signal,
@@ -538,7 +539,7 @@ export async function POST(req: Request) {
       onChunk: ({ chunk }) => {
         if (firstTextMs === null && chunk.type === "text-delta" && chunk.text.trim()) firstTextMs = elapsedMs();
       },
-      onStepFinish: ({ toolCalls, text, finishReason }) => {
+      onStepEnd: ({ toolCalls, text, finishReason }) => {
         usedTool ||= toolCalls.length > 0;
         if (usedTool || finishReason !== "stop" || signal.aborted || retrieval.error) return;
         const suggestions = suggestionsFor(text);
@@ -571,20 +572,21 @@ export async function POST(req: Request) {
           },
         }),
       },
-      stopWhen: stepCountIs(2),
-      onFinish: ({ text, totalUsage, finishReason }) => finishTurn(text, finishReason, totalUsage),
-      experimental_telemetry: { isEnabled: false, functionId: `chat:${ragStrategy}` },
+      stopWhen: isStepCount(2),
+      onEnd: ({ text, usage, finishReason }) => finishTurn(text, finishReason, usage),
+      telemetry: { isEnabled: false, functionId: `chat:${ragStrategy}` },
     });
 
-    return applySecurityHeaders(result.toUIMessageStreamResponse({
-      headers: timingHeaders,
+    const stream = toUIMessageStream({
+      stream: result.stream,
       sendReasoning: false,
       sendSources: false,
       messageMetadata: ({ part }) => part.type === "finish" && part.finishReason === "stop"
         ? { aiGenerated: true, ...(finishSuggestions ? { suggestions: finishSuggestions } : {}) }
         : undefined,
       onError: () => "Sorry, there was a problem generating the response.",
-    }));
+    });
+    return applySecurityHeaders(createUIMessageStreamResponse({ stream, headers: timingHeaders }));
   } catch (error) {
     await releaseTurn();
     const code = safeErrorCode(error);
